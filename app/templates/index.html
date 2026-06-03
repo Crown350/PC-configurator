@@ -1,0 +1,88 @@
+
+{% extends 'base.html' %}
+{% block title %}Главная{% endblock %}
+{% block content %}
+<section class="hero rounded-4 p-5 mb-5 text-white dns-hero">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+            <h1 class="display-5 fw-bold">Конфигуратор ПК</h1>
+            <p class="lead">Каталог комплектующих, совместимый подбор, готовые сборки, корзина и оформление заказа в одном удобном интерфейсе.</p>
+            <div class="d-flex gap-2 flex-wrap">
+                <a href="{{ url_for('builder.builder_home') }}" class="btn btn-warning btn-lg">Собрать ПК</a>
+                <a href="{{ url_for('autopick.index') }}" class="btn btn-light btn-lg">Автоподбор по бюджету</a>
+                <a href="{{ url_for('shop.ready_builds_index') }}" class="btn btn-outline-light btn-lg">Открыть готовые сборки</a>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="hero-panel p-4">
+                <h4>Функции системы</h4>
+                <ul class="mb-0 dns-list">
+                    <li>каталог комплектующих по 7 категориям;</li>
+                    <li>подбор совместимых компонентов;</li>
+                    <li>автоподбор конфигурации по бюджету и сценарию;</li>
+                    <li>готовые сборки: игровой, офисный, домашний, рабочий;</li>
+                    <li>корзина, оформление заказа и личный кабинет;</li>
+                    <li>CRUD-админка для управления товарами.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-6 col-lg-3"><div class="stat-card"><h2>{{ stats.components }}</h2><p>Товаров в каталоге</p></div></div>
+    <div class="col-md-6 col-lg-3"><div class="stat-card"><h2>{{ stats.ready_builds }}</h2><p>Готовых ПК</p></div></div>
+    <div class="col-md-6 col-lg-3"><div class="stat-card"><h2>{{ stats.categories }}</h2><p>Категорий комплектующих</p></div></div>
+    <div class="col-md-6 col-lg-3"><div class="stat-card"><h2>{{ stats.brands }}</h2><p>Брендов</p></div></div>
+</div>
+
+<section class="mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">Разделы каталога</h2>
+        <a href="{{ url_for('catalog.catalog_index') }}" class="btn btn-outline-primary">Перейти в каталог</a>
+    </div>
+    <div class="row g-3">
+        {% for code, label in categories %}
+        <div class="col-md-6 col-lg-3">
+            <a href="{{ url_for('catalog.catalog_index', category=code) }}" class="category-tile text-decoration-none">
+                <div>
+                    <div class="small text-muted">Категория</div>
+                    <h5 class="mb-0">{{ label }}</h5>
+                </div>
+                <span>→</span>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Готовые сборки</h2>
+    <a href="{{ url_for('shop.ready_builds_index') }}" class="btn btn-outline-primary">Смотреть все</a>
+</div>
+<div class="row g-4">
+    {% for build in ready_builds %}
+    <div class="col-lg-3 col-md-6">
+        <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden card-hover">
+            <img src="{{ build.image_url }}" class="ready-image" alt="{{ build.title }}">
+            <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                    <span class="badge text-bg-warning text-dark">{{ build.purpose }}</span>
+                    <span class="badge text-bg-dark">{{ build.performance_level }}</span>
+                </div>
+                <h4 class="mt-3">{{ build.title }}</h4>
+                <p class="small text-muted">{{ build.usage_class }}</p>
+                <p>{{ build.description }}</p>
+                <p><strong>Стоимость:</strong> {{ '%.0f'|format(build.budget) }} ₽</p>
+                <div class="mt-auto d-grid gap-2">
+                    <a href="{{ url_for('shop.ready_build_detail', build_id=build.id) }}" class="btn btn-outline-primary">Открыть сборку</a>
+                    <form method="post" action="{{ url_for('shop.add_ready_build_to_cart', build_id=build.id) }}">
+                        <button class="btn btn-primary w-100">Добавить в корзину</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

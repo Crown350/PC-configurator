@@ -1,0 +1,181 @@
+{% extends 'base.html' %}
+{% block title %}Регистрация{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-body p-4">
+                <h2 class="mb-3">Регистрация</h2>
+
+                <form method="post" id="registerForm" novalidate>
+
+                    <div class="mb-3">
+                        <label class="form-label">Логин</label>
+                        <input class="form-control" name="username" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input class="form-control" type="email" name="email" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Пароль</label>
+                        <div class="input-group">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                class="form-control"
+                                minlength="6"
+                                required
+                            >
+                            <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                Показать
+                            </button>
+                        </div>
+                        <div id="passwordStrength" class="form-text mt-2">
+                            Сложность пароля: <span id="strengthText">не указана</span>
+                        </div>
+                        <div class="form-text">Без пробелов, минимум 6 символов.</div>
+                        <div class="invalid-feedback d-block" id="passwordError" style="display:none !important;"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Подтверждение пароля</label>
+                        <div class="input-group">
+                            <input
+                                type="password"
+                                id="confirm_password"
+                                name="confirm_password"
+                                class="form-control"
+                                minlength="6"
+                                required
+                            >
+                            <button class="btn btn-outline-secondary" type="button" id="toggleConfirmPassword">
+                                Показать
+                            </button>
+                        </div>
+                        <div class="invalid-feedback d-block" id="confirmPasswordError" style="display:none !important;"></div>
+                    </div>
+
+                    <button class="btn btn-primary w-100">Зарегистрироваться</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const passwordInput = document.getElementById('password');
+    const confirmPasswordInput = document.getElementById('confirm_password');
+    const togglePasswordBtn = document.getElementById('togglePassword');
+    const toggleConfirmPasswordBtn = document.getElementById('toggleConfirmPassword');
+    const strengthText = document.getElementById('strengthText');
+    const passwordError = document.getElementById('passwordError');
+    const confirmPasswordError = document.getElementById('confirmPasswordError');
+    const form = document.getElementById('registerForm');
+
+    function toggleVisibility(input, button) {
+        if (input.type === 'password') {
+            input.type = 'text';
+            button.textContent = 'Скрыть';
+        } else {
+            input.type = 'password';
+            button.textContent = 'Показать';
+        }
+    }
+
+    togglePasswordBtn.addEventListener('click', function () {
+        toggleVisibility(passwordInput, togglePasswordBtn);
+    });
+
+    toggleConfirmPasswordBtn.addEventListener('click', function () {
+        toggleVisibility(confirmPasswordInput, toggleConfirmPasswordBtn);
+    });
+
+    function evaluatePasswordStrength(password) {
+        let score = 0;
+
+        if (password.length >= 6) score++;
+        if (password.length >= 10) score++;
+        if (/[A-ZА-Я]/.test(password)) score++;
+        if (/[a-zа-я]/.test(password)) score++;
+        if (/\d/.test(password)) score++;
+        if (/[^A-Za-zА-Яа-я0-9]/.test(password)) score++;
+
+        if (!password) return 'не указана';
+        if (score <= 2) return 'слабый';
+        if (score <= 4) return 'средний';
+        return 'сильный';
+    }
+
+    function updateStrength() {
+        const strength = evaluatePasswordStrength(passwordInput.value);
+        strengthText.textContent = strength;
+
+        strengthText.classList.remove('text-danger', 'text-warning', 'text-success');
+
+        if (strength === 'слабый') {
+            strengthText.classList.add('text-danger');
+        } else if (strength === 'средний') {
+            strengthText.classList.add('text-warning');
+        } else if (strength === 'сильный') {
+            strengthText.classList.add('text-success');
+        }
+    }
+
+    function showError(input, errorBlock, message) {
+        input.classList.add('is-invalid');
+        errorBlock.textContent = message;
+        errorBlock.style.display = 'block';
+    }
+
+    function clearError(input, errorBlock) {
+        input.classList.remove('is-invalid');
+        errorBlock.textContent = '';
+        errorBlock.style.display = 'none';
+    }
+
+    function validatePasswords() {
+        let valid = true;
+
+        clearError(passwordInput, passwordError);
+        clearError(confirmPasswordInput, confirmPasswordError);
+
+        const password = passwordInput.value;
+        const confirmPassword = confirmPasswordInput.value;
+
+        if (password.includes(' ')) {
+            showError(passwordInput, passwordError, 'Пароль не должен содержать пробелы.');
+            valid = false;
+        } else if (password.length < 6) {
+            showError(passwordInput, passwordError, 'Пароль должен содержать минимум 6 символов.');
+            valid = false;
+        }
+
+        if (confirmPassword !== password) {
+            showError(confirmPasswordInput, confirmPasswordError, 'Пароли не совпадают.');
+            valid = false;
+        }
+
+        return valid;
+    }
+
+    passwordInput.addEventListener('input', function () {
+        updateStrength();
+        validatePasswords();
+    });
+
+    confirmPasswordInput.addEventListener('input', function () {
+        validatePasswords();
+    });
+
+    form.addEventListener('submit', function (e) {
+        if (!validatePasswords()) {
+            e.preventDefault();
+        }
+    });
+</script>
+{% endblock %}

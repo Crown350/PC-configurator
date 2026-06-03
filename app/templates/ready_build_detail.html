@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}{{ build.title }}{% endblock %}
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-5">
+        <img src="{{ build.image_url }}" class="img-fluid rounded-4 shadow-sm w-100 ready-detail-image" alt="{{ build.title }}">
+    </div>
+    <div class="col-lg-7">
+        <div class="d-flex gap-2 flex-wrap mb-2">
+            <span class="badge text-bg-primary">{{ build.purpose }}</span>
+            <span class="badge text-bg-dark">{{ build.performance_level }}</span>
+            <span class="badge text-bg-secondary">{{ build.usage_class }}</span>
+        </div>
+        <h1>{{ build.title }}</h1>
+        <p class="lead">{{ build.description }}</p>
+        <p class="fs-4 fw-bold">{{ '%.0f'|format(build.budget) }} ₽</p>
+        <div class="d-flex gap-2 mb-4">
+            <form method="post" action="{{ url_for('shop.add_ready_build_to_cart', build_id=build.id) }}">
+                <button class="btn btn-primary">Добавить в корзину</button>
+            </form>
+            <a href="{{ url_for('shop.checkout') }}" class="btn btn-outline-success">Перейти к оформлению</a>
+        </div>
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body">
+                <h4>Состав сборки</h4>
+                <ul class="list-group list-group-flush">
+                    {% for item in build.items %}
+                    <li class="list-group-item px-0 d-flex justify-content-between align-items-start">
+                        <div>
+                            <div class="fw-semibold">{{ item.category|category_label }}</div>
+                            <div>{{ item.component.name }}</div>
+                        </div>
+                        <div class="text-end">
+                            <div>{{ '%.0f'|format(item.component.price) }} ₽</div>
+                            <div class="small text-muted">{{ item.component.brand }}</div>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

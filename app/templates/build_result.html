@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Результат сборки{% endblock %}
+{% block content %}
+<h1 class="mb-4">Результат сборки</h1>
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-body">
+                <table class="table align-middle">
+                    <thead><tr><th>Категория</th><th>Выбранный компонент</th><th>Цена</th></tr></thead>
+                    <tbody>
+                    {% for category in categories %}
+                        <tr>
+                            <td>{{ category|category_label }}</td>
+                            <td>{{ selected[category].name if selected[category] else 'Не выбрано' }}</td>
+                            <td>{{ '%.0f'|format(selected[category].price) ~ ' ₽' if selected[category] else '—' }}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-body">
+                <h4>Итоги</h4>
+                <p class="fs-4 fw-bold">{{ '%.0f'|format(total) }} ₽</p>
+                <div class="alert alert-{{ 'success' if is_ok else 'warning' }}">
+                    {% for message in messages %}
+                        <div>{{ message }}</div>
+                    {% endfor %}
+                </div>
+                <form action="{{ url_for('shop.add_current_build_to_cart') }}" method="post">
+                    <button class="btn btn-success w-100">Добавить сборку в корзину</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

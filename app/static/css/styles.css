@@ -1,0 +1,97 @@
+
+:root {
+    --dns-orange: #ff7a00;
+    --dns-orange-dark: #e16600;
+    --dns-blue: #15233b;
+    --dns-bg: #f4f6f8;
+}
+
+body {
+    background: var(--dns-bg);
+    color: #1f2937;
+}
+
+.dns-nav {
+    background: linear-gradient(90deg, #111827, var(--dns-blue));
+}
+
+.dns-hero {
+    background: linear-gradient(135deg, #1f2937 0%, #0f172a 60%, #ff7a00 130%);
+}
+
+.hero-chip {
+    display: inline-block;
+    padding: .35rem .8rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.18);
+    font-size: .9rem;
+}
+
+.hero-panel {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 1rem;
+    backdrop-filter: blur(12px);
+}
+
+.dns-list li { margin-bottom: .5rem; }
+
+.stat-card {
+    background: #fff;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 .5rem 1.5rem rgba(15,23,42,.08);
+    height: 100%;
+    border: 1px solid rgba(0,0,0,.03);
+}
+
+.category-tile {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    border-radius: 1rem;
+    padding: 1rem 1.25rem;
+    color: inherit;
+    box-shadow: 0 .35rem 1rem rgba(15,23,42,.07);
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.category-tile:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 .75rem 1.5rem rgba(15,23,42,.12);
+}
+
+.component-image { height: 230px; object-fit: cover; }
+.ready-image { height: 220px; object-fit: cover; width: 100%; }
+.ready-detail-image { max-height: 460px; object-fit: cover; }
+.cart-image { height: 100%; min-height: 170px; object-fit: cover; }
+.card { border-radius: 1rem; }
+.card-hover { transition: transform .2s ease, box-shadow .2s ease; }
+.card-hover:hover { transform: translateY(-4px); box-shadow: 0 1rem 2rem rgba(15,23,42,.12); }
+.sticky-summary { position: sticky; top: 90px; }
+
+.btn-primary {
+    background: var(--dns-orange);
+    border-color: var(--dns-orange);
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background: var(--dns-orange-dark);
+    border-color: var(--dns-orange-dark);
+}
+
+.btn-outline-primary {
+    color: var(--dns-orange-dark);
+    border-color: var(--dns-orange);
+}
+
+.btn-outline-primary:hover {
+    background: var(--dns-orange);
+    border-color: var(--dns-orange);
+}
+
+.badge.text-bg-primary {
+    background-color: var(--dns-orange) !important;
+}
