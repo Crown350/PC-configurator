@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block title %}Каталог{% endblock %}
+{% block content %}
+<h1 class="mb-4">Каталог комплектующих</h1>
+<form class="row g-3 mb-4 bg-light p-3 rounded-4 shadow-sm">
+    <div class="col-md-2">
+        <label class="form-label">Категория</label>
+        <select name="category" class="form-select">
+            <option value="">Все</option>
+            {% for cat in categories %}
+                <option value="{{ cat }}" {% if request.args.get('category') == cat %}selected{% endif %}>{{ cat|category_label }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Бренд</label>
+        <select name="brand" class="form-select">
+            <option value="">Все</option>
+            {% for brand in brands %}
+                <option value="{{ brand }}" {% if request.args.get('brand') == brand %}selected{% endif %}>{{ brand }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Поиск</label>
+        <input class="form-control" type="text" name="search" value="{{ request.args.get('search','') }}" placeholder="Например, Ryzen, RTX, DDR5">
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Макс. цена</label>
+        <input class="form-control" type="number" name="max_price" value="{{ request.args.get('max_price','') }}">
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Источник</label>
+        <select name="source" class="form-select">
+            <option value="">Все</option>
+            {% for src in sources %}
+                <option value="{{ src }}" {% if request.args.get('source') == src %}selected{% endif %}>{{ src }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-1 d-flex align-items-end">
+        <button class="btn btn-primary w-100">OK</button>
+    </div>
+</form>
+
+<div class="row g-4">
+    {% for component in components %}
+    <div class="col-md-6 col-xl-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
+            <img src="{{ component.image_url }}" class="card-img-top component-image" alt="{{ component.name }}">
+            <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                    <span class="badge text-bg-secondary mb-2">{{ component.category|category_label }}</span>
+                    {% if component.source_name == 'каталога Browse API' %}
+                        <span class="badge text-bg-success">каталога</span>
+                    {% endif %}
+                </div>
+                <h5>{{ component.name }}</h5>
+                <p class="small text-muted">{{ component.brand }}{% if component.model %} · {{ component.model }}{% endif %}</p>
+                <p>{{ component.description }}</p>
+                <ul class="small">
+                    {% if component.socket %}<li>Сокет: {{ component.socket }}</li>{% endif %}
+                    {% if component.ram_type %}<li>Тип памяти: {{ component.ram_type }}</li>{% endif %}
+                    {% if component.ram_capacity %}<li>Объём памяти: {{ component.ram_capacity }} ГБ</li>{% endif %}
+                    {% if component.speed_mhz %}<li>Частота: {{ component.speed_mhz }} МГц</li>{% endif %}
+                    {% if component.storage_type %}<li>Тип накопителя: {{ component.storage_type }}</li>{% endif %}
+                    {% if component.storage_capacity %}<li>Ёмкость: {{ component.storage_capacity }} ГБ</li>{% endif %}
+                    {% if component.wattage %}<li>Мощность: {{ component.wattage }} Вт</li>{% endif %}
+                    {% if component.form_factor %}<li>Форм-фактор: {{ component.form_factor }}</li>{% endif %}
+                    {% if component.gpu_memory %}<li>Память видеокарты: {{ component.gpu_memory }} ГБ</li>{% endif %}
+                </ul>
+                <div class="mt-auto">
+                    {% if component.last_synced_at %}
+                        <div class="small text-muted mb-2">Обновлено: {{ component.last_synced_at.strftime('%d.%m.%Y %H:%M') }} UTC</div>
+                    {% endif %}
+                    <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                        <strong class="fs-5">{{ '%.0f'|format(component.price) }} ₽</strong>
+                        {% if component.source_url %}
+                            <a href="{{ component.source_url }}" target="_blank" class="btn btn-outline-secondary btn-sm">Источник</a>
+                        {% endif %}
+                    </div>
+                    <div class="d-grid gap-2">
+                        <form method="post" action="{{ url_for('shop.add_component_to_cart', component_id=component.id) }}">
+                            <button class="btn btn-primary w-100">Добавить в корзину</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

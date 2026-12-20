@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% block title %}Конструктор ПК{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+    <div>
+        <h1 class="mb-1">Конструктор ПК</h1>
+        <div class="text-muted">Соберите собственный компьютер и отправьте его в корзину для заказа.</div>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('builder.builder_result') }}" class="btn btn-outline-primary">Результат сборки</a>
+        <a href="{{ url_for('builder.builder_reset') }}" class="btn btn-outline-danger">Очистить</a>
+    </div>
+</div>
+<div class="row g-4">
+    <div class="col-lg-8">
+        {% for category in categories %}
+        <div class="card shadow-sm border-0 rounded-4 mb-3">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                    <h5 class="mb-0">{{ category|category_label }}</h5>
+                    {% if selected[category] %}
+                        <span class="badge text-bg-success">Выбрано: {{ selected[category].model or selected[category].name }}</span>
+                    {% else %}
+                        <span class="badge text-bg-secondary">Не выбрано</span>
+                    {% endif %}
+                </div>
+                <form method="post" class="row g-3 align-items-end component-picker" data-category="{{ category }}">
+                    <input type="hidden" name="category" value="{{ category }}">
+                    <div class="col-md-3">
+                        <img class="builder-option-image rounded-4 border bg-white w-100" style="height:130px;object-fit:contain;padding:10px;" src="{{ selected[category].image_url if selected[category] else (options[category][0].image_url if options[category] else '') }}" alt="{{ category|category_label }}">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Доступные варианты</label>
+                        <select class="form-select builder-option-select" name="component_id">
+                            {% for component in options[category] %}
+                                <option value="{{ component.id }}" data-image="{{ component.image_url }}" data-price="{{ '%.0f'|format(component.price) }}" {% if selected[category] and selected[category].id == component.id %}selected{% endif %}>
+                                    {{ component.name }} — {{ '%.0f'|format(component.price) }} ₽
+                                </option>
+                            {% endfor %}
+                        </select>
+                        <div class="small text-muted mt-2 builder-option-caption">
+                            {% if selected[category] %}
+                                {{ selected[category].name }} — {{ '%.0f'|format(selected[category].price) }} ₽
+                            {% elif options[category] %}
+                                {{ options[category][0].name }} — {{ '%.0f'|format(options[category][0].price) }} ₽
+                            {% else %}
+                                Нет доступных вариантов.
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-primary w-100">Выбрать</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="col-lg-4">
+        <div class="card shadow-sm border-0 rounded-4 sticky-summary">
+            <div class="card-body">
+                <h4>Текущая сборка</h4>
+                <ul class="list-group list-group-flush mb-3">
+                    {% for category in categories %}
+                    <li class="list-group-item d-flex justify-content-between align-items-start px-0">
+                        <div>
+                            <div class="fw-semibold">{{ category|category_label }}</div>
+                            <div class="small text-muted">{{ selected[category].name if selected[category] else 'Не выбрано' }}</div>
+                        </div>
+                        <span>{{ '%.0f'|format(selected[category].price) ~ ' ₽' if selected[category] else '—' }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                <div class="fs-5 fw-bold mb-3">Итоговая стоимость: {{ '%.0f'|format(total) }} ₽</div>
+                <div class="alert alert-{{ 'success' if is_ok else 'warning' }}">
+                    {% for message in messages %}
+                        <div>{{ message }}</div>
+                    {% endfor %}
+                </div>
+                <div class="d-grid gap-2">
+                    <form action="{{ url_for('shop.add_current_build_to_cart') }}" method="post">
+                        <button class="btn btn-success w-100">Добавить сборку в корзину</button>
+                    </form>
+                    {% if current_user.is_authenticated %}
+                    <form action="{{ url_for('builder.save_build') }}" method="post">
+                        <input class="form-control mb-2" type="text" name="build_name" placeholder="Название сборки" required>
+                        <button class="btn btn-dark w-100">Сохранить в кабинет</button>
+                    </form>
+                    {% else %}
+                    <div class="small text-muted">Чтобы сохранить сборку, необходимо войти в систему.</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.component-picker').forEach(function (form) {
+    const select = form.querySelector('.builder-option-select');
+    const image = form.querySelector('.builder-option-image');
+    const caption = form.querySelector('.builder-option-caption');
+
+    function refreshPreview() {
+      const option = select.options[select.selectedIndex];
+      if (!option) return;
+      image.src = option.dataset.image || '';
+      image.alt = option.textContent.trim();
+      caption.textContent = option.textContent.trim();
+    }
+
+    if (select) {
+      select.addEventListener('change', refreshPreview);
+      refreshPreview();
+    }
+  });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% block title %}Личный кабинет{% endblock %}
+{% block content %}
+{% if notifications %}
+<div class="mb-4">
+  <h5>🔔 Уведомления</h5>
+  {% for n in notifications %}
+  <div class="alert alert-warning rounded-4">
+    <small class="text-muted">{{ n.created_at.strftime('%d.%m.%Y %H:%M') }}</small><br>
+    {{ n.message }}
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+<h1 class="mb-4">Личный кабинет</h1>
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+            <div class="card-body">
+                <h3>Смена пароля</h3>
+                <form method="post" action="{{ url_for('account.change_password') }}" class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label">Текущий пароль</label>
+                        <input class="form-control" type="password" name="current_password" required>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Новый пароль</label>
+                        <input class="form-control" type="password" name="new_password" minlength="6" pattern="\S+" title="Пароль не должен содержать пробелы" required>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label">Подтверждение нового пароля</label>
+                        <input class="form-control" type="password" name="confirm_password" minlength="6" pattern="\S+" title="Пароль не должен содержать пробелы" required>
+                    </div>
+                    <div class="col-12">
+                        <button class="btn btn-primary">Изменить пароль</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body">
+                <h3>Сохранённые сборки</h3>
+                {% if builds %}
+                    {% for build in builds %}
+                    <div class="border rounded-4 p-3 mb-3">
+                        <div class="d-flex justify-content-between align-items-start gap-2">
+                            <div>
+                                <h5 class="mb-1">{{ build.name }}</h5>
+                                <div class="text-muted small">{{ build.created_at.strftime('%d.%m.%Y %H:%M') }}</div>
+                            </div>
+                            <a class="btn btn-outline-danger btn-sm" href="{{ url_for('account.delete_build', build_id=build.id) }}">Удалить</a>
+                        </div>
+                        <div class="mt-2 fw-semibold">{{ '%.0f'|format(build.total_price) }} ₽</div>
+                        <div class="small text-muted">{{ build.compatibility_note }}</div>
+                        <ul class="small mt-2 mb-0">
+                            {% for item in build.items %}
+                                <li>{{ item.category|category_label }} — {{ item.component.name }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="text-muted">У вас пока нет сохранённых сборок.</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body">
+                <h3>История заказов</h3>
+                {% if orders %}
+                    {% for order in orders %}
+                    <div class="border rounded-4 p-3 mb-3">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h5 class="mb-1">{{ order.order_number }}</h5>
+                                <div class="text-muted small">{{ order.created_at.strftime('%d.%m.%Y %H:%M') }}</div>
+                            </div>
+                            <span class="badge text-bg-success">{{ order.status }}</span>
+                        </div>
+                        <div class="mt-2">Оплата: {{ order.payment_method }}</div>
+                        <div class="fw-semibold">{{ '%.0f'|format(order.total_price) }} ₽</div>
+                        <ul class="small mt-2 mb-0">
+                            {% for item in order.items %}
+                                <li>{{ item.title }} — {{ '%.0f'|format(item.price) }} ₽</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="text-muted">Оформленных заказов пока нет.</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

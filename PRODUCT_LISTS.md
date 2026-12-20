@@ -1,0 +1,360 @@
+# Список товаров, подключённых к локальным фото
+
+## cpu
+
+- AMD Athlon 200GE
+- AMD Athlon 3000G
+- AMD Ryzen 3 3100
+- AMD Ryzen 3 4100
+- AMD Ryzen 5 3400G
+- AMD Ryzen 5 3600
+- AMD Ryzen 5 4500
+- AMD Ryzen 5 4600G
+- AMD Ryzen 5 5500
+- AMD Ryzen 5 5600X
+- AMD Ryzen 5 7600
+- AMD Ryzen 5 7600X
+- AMD Ryzen 7 3700X
+- AMD Ryzen 7 5700G
+- AMD Ryzen 7 5800X
+- AMD Ryzen 7 7700X
+- AMD Ryzen 7 7800X3D
+- AMD Ryzen 9 3900X
+- AMD Ryzen 9 5900X
+- AMD Ryzen 9 7900X
+- AMD Ryzen 9 7950X
+- AMD Ryzen 9 7950X3D
+- Intel Celeron G5900
+- Intel Celeron G6900
+- Intel Core i3-10105
+- Intel Core i5-10400F
+- Intel Core i5-10600K
+- Intel Core i5-11400F
+- Intel Core i5-12400F
+- Intel Core i5-12600KF
+- Intel Core i5-13400F
+- Intel Core i5-13600K
+- Intel Core i7-10700F
+- Intel Core i7-11700F
+- Intel Core i7-12700F
+- Intel Core i7-13700K
+- Intel Core i7-13700KF
+- Intel Core i7-9700K
+- Intel Core i9-10900K
+- Intel Core i9-11900K
+- Intel Core i9-12900K
+- Intel Core i9-13900K
+- Intel Core i9-13900KF
+- Intel Core i9-9900K
+- Intel Pentium G6400
+- Intel Pentium Gold G7400
+- Intel Core i3-10100F
+- Intel Core i3-12100F
+- Intel Core i3-13100F
+
+## gpu
+
+- GTX 1050 Ti
+- GTX 1060
+- GTX 1070
+- GTX 1080 Ti
+- GTX 1080
+- GTX 1650
+- GTX 1660 Super
+- GTX 1660 Ti
+- GTX 1660
+- RTX 3050
+- RTX 3060 Ti
+- RTX 3060
+- RTX 3070 Ti
+- RTX 3070
+- RTX 3080 Ti
+- RTX 3080
+- RTX 3090 Ti
+- RTX 3090
+- RTX 4060 Ti
+- RTX 4060
+- RTX 4070 Super
+- RTX 4070 Ti
+- RTX 4070
+- RTX 4080
+- RTX 4090
+- RX 550
+- RX 5500 XT
+- RX 560
+- RX 5600 XT
+- RX 570
+- RX 5700 XT
+- RX 580
+- RX 590
+- RX 6500 XT
+- RX 6600 XT
+- RX 6600
+- RX 6650 XT
+- RX 6700 XT
+- RX 6750 XT
+- RX 6800 XT
+- RX 6800
+- RX 6900 XT
+- RX 6950 XT
+- RX 7600
+- RX 7700 XT
+- RX 7800 XT
+- RX 7900 XT
+- RX 7900 XTX
+
+## motherboard
+
+- ASRock B450M PRO4
+- ASRock B550 Steel Legend
+- ASRock B550M PRO4
+- ASRock B660 Steel Legend
+- ASRock B660M PRO RS
+- ASRock B760 PRO RS
+- ASRock H610M-HDV
+- ASRock X570 Steel Legend
+- ASRock X670E PRO RS
+- ASRock Z690 Phantom Gaming 4
+- ASRock Z790 PRO RS
+- ASUS PRIME B450M-K
+- ASUS PRIME B550M-K
+- ASUS PRIME B660M-K
+- ASUS PRIME H610M-K
+- ASUS PRIME X670-P
+- ASUS PRIME Z790-P
+- ASUS ROG MAXIMUS Z690 HERO
+- ASUS ROG STRIX B550-F
+- ASUS ROG STRIX B760-F
+- ASUS ROG STRIX X570-E
+- ASUS ROG STRIX X670E-E
+- ASUS TUF B550-PLUS
+- ASUS TUF B660-PLUS
+- Gigabyte B450M DS3H
+- Gigabyte B550 AORUS ELITE
+- Gigabyte B550M DS3H
+- Gigabyte B660 AORUS PRO
+- Gigabyte B660M DS3H
+- Gigabyte B760 AORUS ELITE
+- Gigabyte H610M H
+- Gigabyte X570 AORUS ELITE
+- Gigabyte X670 AORUS ELITE
+- Gigabyte X670E AORUS MASTER
+- Gigabyte Z690 AORUS ELITE
+- Gigabyte Z790 AORUS ELITE
+- MSI B450M PRO-VDH MAX
+- MSI B550M PRO-VDH WIFI
+- MSI MAG B550 TOMAHAWK
+- MSI MAG B660 TOMAHAWK
+- MSI MEG Z690 UNIFY
+- MSI MPG B550 GAMING PLUS
+- MSI MPG B760 GAMING PLUS
+- MSI MPG X670E CARBON
+- MSI PRO B660M-A
+- MSI PRO H610M-B
+- MSI PRO X670-P WIFI
+- MSI PRO Z790-A
+
+## ram
+
+- ADATA XPG Gammix D10 16GB DDR4
+- ADATA XPG Lancer 16GB DDR5
+- ADATA XPG Lancer 32GB DDR5
+- ADATA XPG Spectrix D50 16GB DDR4
+- ADATA XPG Spectrix D50 32GB DDR4
+- Corsair Vengeance DDR5 16GB 5200
+- Corsair Vengeance DDR5 32GB 5600
+- Corsair Vengeance LPX 16GB DDR4 3200
+- Corsair Vengeance LPX 32GB DDR4 3200
+- Corsair Vengeance LPX 8GB DDR4 3200
+- Corsair Vengeance RGB Pro 16GB DDR4 3600
+- Corsair Vengeance RGB Pro 32GB DDR4 3600
+- Crucial 16GB DDR4 3200
+- Crucial 16GB DDR5 4800
+- Crucial 32GB DDR4 3200
+- Crucial 32GB DDR5 5600
+- Crucial 8GB DDR4 2666
+- G.Skill Ripjaws V 16GB DDR4 3200
+- G.Skill Ripjaws V 32GB DDR4 3200
+- G.Skill Ripjaws V 8GB DDR4 3200
+- G.Skill Trident Z 16GB DDR4 3600
+- G.Skill Trident Z 32GB DDR4 3600
+- G.Skill Trident Z RGB 32GB DDR4 3600
+- G.Skill Trident Z5 16GB DDR5 5600
+- G.Skill Trident Z5 32GB DDR5 6000
+- Kingston Fury Beast 16GB DDR4 3200
+- Kingston Fury Beast 16GB DDR5 5200
+- Kingston Fury Beast 32GB DDR4 3200
+- Kingston Fury Beast 32GB DDR5 5200
+- Kingston Fury Beast 8GB DDR4 3200
+- Kingston Fury Renegade 16GB DDR4 3600
+- Kingston Fury Renegade 32GB DDR4 3600
+- Kingston ValueRAM 16GB DDR4
+- Kingston ValueRAM 32GB DDR4
+- Kingston ValueRAM 8GB DDR4
+- Patriot Viper RGB 16GB DDR4
+- Patriot Viper RGB 32GB DDR4
+- Patriot Viper Steel 16GB DDR4
+- Patriot Viper Steel 32GB DDR4
+- Samsung 16GB DDR4 3200
+- Samsung 16GB DDR5 4800
+- Samsung 32GB DDR4 3200
+- Samsung 32GB DDR5 5600
+- Samsung 8GB DDR4 3200
+- TeamGroup Delta RGB 16GB DDR4
+- TeamGroup Delta RGB 32GB DDR4
+- TeamGroup T-Force Vulcan 16GB DDR4
+- TeamGroup T-Force Vulcan 32GB DDR4
+
+## storage
+
+- ADATA Legend 710 1TB
+- ADATA Legend 960 1TB
+- ADATA SU650 240GB
+- ADATA SU650 480GB
+- ADATA XPG GAMMIX S50 1TB
+- ADATA XPG SX8200 Pro 1TB
+- Crucial BX500 240GB
+- Crucial BX500 480GB
+- Crucial MX500 1TB
+- Crucial MX500 500GB
+- Crucial P3 1TB
+- Crucial P3 500GB
+- Crucial P5 Plus 1TB
+- Kingston A400 240GB
+- Kingston A400 480GB
+- Kingston A400 960GB
+- Kingston NV1 1TB
+- Kingston NV1 500GB
+- Kingston NV2 1TB
+- Kingston NV2 2TB
+- Kingston NV2 500GB
+- Samsung 870 EVO 1TB
+- Samsung 870 EVO 2TB
+- Samsung 870 EVO 500GB
+- Samsung 970 EVO Plus 1TB
+- Samsung 970 EVO Plus 500GB
+- Samsung 980 1TB
+- Samsung 980 500GB
+- Samsung 980 PRO 1TB
+- Samsung 980 PRO 2TB
+- Seagate BarraCuda 1TB HDD
+- Seagate BarraCuda 2TB HDD
+- Seagate BarraCuda 4TB HDD
+- Toshiba P300 1TB
+- Toshiba P300 2TB
+- Toshiba X300 4TB
+- WD Black HDD 2TB
+- WD Black SN770 1TB
+- WD Black SN850X 1TB
+- WD Blue 1TB
+- WD Blue 500GB
+- WD Blue HDD 1TB
+- WD Blue HDD 2TB
+- WD Blue SN570 1TB
+- WD Blue SN570 500GB
+- WD Green 240GB
+- WD Green 480GB
+
+## psu
+
+- ASUS TUF Gaming 650W
+- ASUS TUF Gaming 750W
+- Aerocool KCAS 600
+- Aerocool KCAS 700
+- Aerocool VX 500
+- Aerocool VX 600
+- Be Quiet Pure Power 11 600W
+- Be Quiet Pure Power 11 700W
+- Be Quiet Straight Power 11 750W
+- Be Quiet System Power 9 500W
+- Be Quiet System Power 9 600W
+- Chieftec GPA-500S
+- Chieftec GPA-600S
+- Chieftec Proton 650W
+- Chieftec Proton 750W
+- Cooler Master MWE 500
+- Cooler Master MWE 600
+- Cooler Master MWE 700
+- Cooler Master MWE Gold 650
+- Cooler Master MWE Gold 750
+- Corsair CV450
+- Corsair CV550
+- Corsair CV650
+- Corsair CX550
+- Corsair CX650
+- Corsair RM1000x
+- Corsair RM650
+- Corsair RM750
+- Corsair RM850
+- Deepcool DN500
+- Deepcool DQ650-M
+- Deepcool DQ750-M
+- Deepcool PK500D
+- Deepcool PK600D
+- Deepcool PK700D
+- Gigabyte P550B
+- Gigabyte P650B
+- Gigabyte UD750GM
+- Gigabyte UD850GM
+- MSI MAG A650BN
+- MSI MAG A750GL
+- Thermaltake Smart 500W
+- Thermaltake Smart 600W
+- Thermaltake Toughpower 650W
+- Thermaltake Toughpower 750W
+- Zalman GigaMax 650W
+- Zalman GigaMax 750W
+- Zalman ZM500
+- Zalman ZM600
+
+## case
+
+- ASUS TUF GT301
+- ASUS TUF GT501
+- Aerocool Aero One
+- Aerocool Bolt
+- Aerocool Cylon
+- Aerocool Rift
+- Cooler Master H500
+- Cooler Master HAF 500
+- Cooler Master MasterBox MB311L
+- Cooler Master MasterBox Q300L
+- Cooler Master MasterBox TD500
+- Corsair 275R
+- Corsair 4000D
+- Corsair 5000D
+- Corsair Carbide SPEC-05
+- Corsair iCUE 220T
+- Deepcool CG540
+- Deepcool CH370
+- Deepcool CK560
+- Deepcool Matrexx 30
+- Deepcool Matrexx 40
+- Deepcool Matrexx 55
+- Fractal Design Define 7
+- Fractal Design Focus G
+- Fractal Design Meshify C
+- Fractal Design Pop Air
+- Gigabyte C200
+- Gigabyte C300
+- MSI MAG Forge 100R
+- MSI MAG Vampiric 100R
+- MSI MPG GUNGNIR 110R
+- NZXT H210
+- NZXT H5 Flow
+- NZXT H510 Elite
+- NZXT H510
+- NZXT H7 Flow
+- NZXT H9 Flow
+- Thermaltake S100
+- Thermaltake V200
+- Thermaltake Versa H15
+- Thermaltake Versa H18
+- Zalman N4
+- Zalman R2
+- Zalman S2
+- Zalman T7
+- Zalman Z1
+- Zalman Z3 Plus
+- Zalman i3 Neo
+- Zalman i3
